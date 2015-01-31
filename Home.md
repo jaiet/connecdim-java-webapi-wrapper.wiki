@@ -2,6 +2,9 @@ Welcome to the connecdim-java-webapi-wrapper. With this wrapper, you will be abl
 
 The repository includes a full JUnit test suite that has working examples of all the API calls. There is a working example user account that you can use even if you do not yet have an account yet setup.
 
+To use the API in your application associate the connecdimWebAPI.jar file with your java program.
+
+
 ## Setup
 The first thing you will need is a Tridonic connecDIM gateway. The Tridonic connecDIM gateway connects DALI Lines and will log data to the cloud. From here you can remotely monitor lighting energy use, lamp failure, emergency lighting and even diagnose problems with your control system.
 
@@ -36,13 +39,29 @@ Each connecDIM gateway has a unique mac address, once you know the mac address y
 Alternatively you can also specify one of the four DALI line numbers and from there pick information about a DALI address;
 
     connecdimLine MyDaliLine1 = MyGw.getLines().get(0);
-    connecdimAddress MyDaliLine1.getAddress(50);
+    connecdimAddress MyAddress50 = MyDaliLine1.getAddress(50);
+    System.out.println(MyAddress50.getDimLevel());
+    System.out.println(MyAddress50.isLampFailed());
+    System.out.println(MyAddress50.isPowerRecovered());
+
+
+If the device is an emergency light fitting you can pull emergency data;
+
+    System.out.println(MyAddress50.getEmergencyStatus());
+    System.out.println(MyAddress50.getChargePercent());
+    System.out.println(MyAddress50.getDurationTestResult());
+
+
+And you can also get cloud tracked data for energy consumption and historically tracked information;
+
+    System.out.println(MyAddress50.getName());
+    System.out.println(MyAddress50.getStrikeCount());
+    System.out.println(MyAddress50.getPowerConsumption());
 
 
 
-## Report Fault Information
+## Retrieve Fault Information
 Or you can monitor faults on your sites at once, retrieving results on which buildings your maintaining need attention.
 
     List<connecdimAddress> MyFaults = MyTest.getFailedDevices();
-
 
