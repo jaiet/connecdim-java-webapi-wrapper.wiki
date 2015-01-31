@@ -1,0 +1,48 @@
+Welcome to the connecdim-java-webapi-wrapper. With this wrapper, you will be able to monitor lighting controlled by the DALI protocol remotely on the cloud.
+
+The repository includes a full JUnit test suite that has working examples of all the API calls. There is a working example user account that you can use even if you do not yet have an account yet setup.
+
+## Setup
+The first thing you will need is a Tridonic connecDIM gateway. The Tridonic connecDIM gateway connects DALI Lines and will log data to the cloud. From here you can remotely monitor lighting energy use, lamp failure, emergency lighting and even diagnose problems with your control system.
+
+## Connect to the Cloud
+Once you have your connecDIM gateway and user account setup at http://www.connecdim.com/register, you can authenticate your account to the cloud with connecDIM java class.
+
+    new connecdim("john@myaccount.com", "blahlblah");
+
+
+## Retrieve your Sites and Data
+From here you can retrieve multiple sites that you are monitoring in list form, any installed connecDIM hardware on site will then be visible.
+
+    List<connecdimSite> MySites = MyTest.getSites();
+    System.out.println(MySites.get(0).getName());
+    System.out.println(MySites.get(0).getStreet());
+    System.out.println(MySites.get(0).getCity());
+
+    connecdimGateway MyGateway = MySites.get(0).getGateways().get(0);
+    System.out.println(MyGateway.getMac());
+    
+
+## Retrieve Data via Hardware Id
+Each connecDIM gateway has a unique mac address, once you know the mac address you can pull information about the gateway, and then filter down to the DALI lights from there;
+    
+    connecdimGateway MyGW = MyTest.getGateway("00134801DD18");
+    System.out.println(MyGw.getName());
+    System.out.println(MyGw.getTimeZone());
+    System.out.println(MyGw.getInternalIP());
+    System.out.println(MyGw.getLastUpdated());
+    
+
+Alternatively you can also specify one of the four DALI line numbers and from there pick information about a DALI address;
+
+    connecdimLine MyDaliLine1 = MyGw.getLines().get(0);
+    connecdimAddress MyDaliLine1.getAddress(50);
+
+
+
+## Report Fault Information
+Or you can monitor faults on your sites at once, retrieving results on which buildings your maintaining need attention.
+
+    List<connecdimAddress> MyFaults = MyTest.getFailedDevices();
+
+
