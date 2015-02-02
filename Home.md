@@ -59,6 +59,10 @@ And you can also get cloud tracked data for energy consumption and historically 
     System.out.println(MyAddress50.getPowerConsumption());
 
 
+## Retrieve Historical Device Information
+To perform energy calculations or review device history you can pull data from the cloud using the following command
+
+
 
 ## Retrieve Fault Information
 Or you can monitor faults on your sites at once, retrieving results on which buildings your maintaining need attention.
