@@ -11,13 +11,13 @@ The first thing you will need is a Tridonic connecDIM gateway. The Tridonic conn
 ## Connect to the Cloud
 Once you have your connecDIM gateway and user account setup at http://www.connecdim.com/register, you can authenticate your account to the cloud with connecDIM java class.
 
-    new connecdim("john@myaccount.com", "blahlblah");
+    MyAccount = new connecdim("john@myaccount.com", "blahlblah");
 
 
 ## Retrieve your Sites and Data
 From here you can retrieve multiple sites that you are monitoring in list form, any installed connecDIM hardware on site will then be visible.
 
-    List<connecdimSite> MySites = MyTest.getSites();
+    List<connecdimSite> MySites = MyAccount.getSites();
     System.out.println(MySites.get(0).getName());
     System.out.println(MySites.get(0).getStreet());
     System.out.println(MySites.get(0).getCity());
@@ -29,7 +29,7 @@ From here you can retrieve multiple sites that you are monitoring in list form, 
 ## Retrieve Data via Hardware Id
 Each connecDIM gateway has a unique mac address, once you know the mac address you can pull information about the gateway, and then filter down to the DALI lights from there;
     
-    connecdimGateway MyGW = MyTest.getGateway("00134801DD18");
+    connecdimGateway MyGW = MyAccount.getGateway("00134801DD18");
     System.out.println(MyGw.getName());
     System.out.println(MyGw.getTimeZone());
     System.out.println(MyGw.getInternalIP());
@@ -38,7 +38,7 @@ Each connecDIM gateway has a unique mac address, once you know the mac address y
 
 Alternatively you can also specify one of the four DALI line numbers and from there pick information about a DALI address;
 
-    connecdimLine MyDaliLine1 = MyGw.getLines().get(0);
+    connecdimLine MyDaliLine1 = MyAccount.getLines().get(0);
     connecdimAddress MyAddress50 = MyDaliLine1.getAddress(50);
     System.out.println(MyAddress50.getDimLevel());
     System.out.println(MyAddress50.isLampFailed());
@@ -59,13 +59,18 @@ And you can also get cloud tracked data for energy consumption and historically 
     System.out.println(MyAddress50.getPowerConsumption());
 
 
-## Retrieve Historical Device Information
-To perform energy calculations or review device history you can pull data from the cloud using the following command
+### Retrieve Historical Device Information
+To perform energy calculations or review device history you can pull data from the cloud. For example if we wanted the last 5 historical logs for device 40 we could use the following command to see the last five dim level entries and the date of when they changed
+
+     List<connecdimAddress> MyHistory = MyDaliLine1.getAddressHistory(40, 5));
+     System.out.println(MyHistory.get(0).getDimLevel() + " at " + MyHistory.get(0).getFirstReported());
+     System.out.println(MyHistory.get(1).getDimLevel() + " at " + MyHistory.get(1).getFirstReported());
+     System.out.println(MyHistory.get(2).getDimLevel() + " at " + MyHistory.get(2).getFirstReported());
+     System.out.println(MyHistory.get(3).getDimLevel() + " at " + MyHistory.get(3).getFirstReported());
+     System.out.println(MyHistory.get(4).getDimLevel() + " at " + MyHistory.get(4).getFirstReported());
 
 
-
-## Retrieve Fault Information
+### Retrieve Fault Information
 Or you can monitor faults on your sites at once, retrieving results on which buildings your maintaining need attention.
 
-    List<connecdimAddress> MyFaults = MyTest.getFailedDevices();
-
+    List<connecdimAddress> MyFaults = MyAccount.getFailedDevices();
