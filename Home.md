@@ -71,6 +71,6 @@ To perform energy calculations or review device history you can pull data from t
 
 
 ### Retrieve Fault Information
-Or you can monitor faults on your sites at once, retrieving results on which buildings your maintaining need attention.
+Or you can monitor faults on your sites at once, retrieving results on which buildings you're maintaining need attention.
 
     List<connecdimAddress> MyFaults = MyAccount.getFailedDevices();
