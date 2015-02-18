@@ -59,18 +59,29 @@ And you can also get cloud tracked data for energy consumption and historically 
     System.out.println(MyAddress50.getPowerConsumption());
 
 
-### Retrieve Historical Device Information
-To perform energy calculations or review device history you can pull data from the cloud. For example if we wanted the last 5 historical logs for device 40 we could use the following command to see the last five dim level entries and the date of when they changed
-
-     List<connecdimAddress> MyHistory = MyDaliLine1.getAddressHistory(40, 5));
-     System.out.println(MyHistory.get(0).getDimLevel() + " at " + MyHistory.get(0).getFirstReported());
-     System.out.println(MyHistory.get(1).getDimLevel() + " at " + MyHistory.get(1).getFirstReported());
-     System.out.println(MyHistory.get(2).getDimLevel() + " at " + MyHistory.get(2).getFirstReported());
-     System.out.println(MyHistory.get(3).getDimLevel() + " at " + MyHistory.get(3).getFirstReported());
-     System.out.println(MyHistory.get(4).getDimLevel() + " at " + MyHistory.get(4).getFirstReported());
-
-
 ### Retrieve Fault Information
 Or you can monitor faults on your sites at once, retrieving results on which buildings you're maintaining need attention.
 
     List<connecdimAddress> MyFaults = MyAccount.getFailedDevices();
+
+
+### Retrieve Historical Device Information
+To perform energy calculations or review device history, you can pull data from the cloud. For example, if we wanted the last five historical logs for device 40 we could use the following command to see the last five dim level entries and the date of when they changed.
+
+     List<connecdimAddress> MyHistory = MyDaliLine1.getAddressHistory(40, 5));
+     System.out.println(MyHistory.get(0).getDimLevel() + " at " + MyHistory.get(0).getLocalTime());
+     System.out.println(MyHistory.get(1).getDimLevel() + " at " + MyHistory.get(1).getLocalTime());
+     System.out.println(MyHistory.get(2).getDimLevel() + " at " + MyHistory.get(2).getLocalTime());
+     System.out.println(MyHistory.get(3).getDimLevel() + " at " + MyHistory.get(3).getLocalTime());
+     System.out.println(MyHistory.get(4).getDimLevel() + " at " + MyHistory.get(4).getLocalTime());
+
+
+### Retrieve Energy Use
+Historical data has a timestamp and power consumption value in Watts. With this information, it is possible to calculate historical information for any device, over any period.
+
+     List<connecdimAddress> MyHistory = MyDaliLine1.getAddressHistory(40, 5));
+     System.out.println(MyHistory.get(0).getPowerConsumption() + " at " + MyHistory.get(0).getLocalTime());
+     System.out.println(MyHistory.get(1). getPowerConsumption() + " at " + MyHistory.get(1).getLocalTime());
+     System.out.println(MyHistory.get(2). getPowerConsumption() + " at " + MyHistory.get(2).getLocalTime());
+     System.out.println(MyHistory.get(3). getPowerConsumption() + " at " + MyHistory.get(3).getLocalTime());
+     System.out.println(MyHistory.get(4). getPowerConsumption() + " at " + MyHistory.get(4).getLocalTime());
