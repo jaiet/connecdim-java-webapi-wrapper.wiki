@@ -77,7 +77,7 @@ To perform energy calculations or review device history, you can pull data from 
 
 
 ### Retrieve Energy Use
-Historical data has a timestamp and power consumption value in Watts. With this information, it is possible to calculate historical information for any device, over any period.
+Historical data has a timestamp and power consumption value in Watts. With this information, it is possible to calculate energy information for any device, over any period.
 
      List<connecdimAddress> MyHistory = MyDaliLine1.getAddressHistory(40, 5));
      System.out.println(MyHistory.get(0).getPowerConsumption() + " at " + MyHistory.get(0).getLocalTime());
